@@ -1,0 +1,401 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بلان التشغيل للاسباشيلست | ٧ ساعات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#05010e',
+                            purple: '#7e22ce',
+                            pink: '#ec4899',
+                            blue: '#3b82f6',
+                            neon: '#c084fc'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 1, filter: 'drop-shadow(0 0 10px rgba(192, 132, 252, 0.8))' },
+                            '50%': { opacity: .7, filter: 'drop-shadow(0 0 25px rgba(236, 72, 153, 0.9))' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #05010e;
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            box-shadow: 0 0 20px rgba(126, 34, 206, 0.4);
+            transform: translateY(-5px);
+        }
+
+        /* Neon Text Effects */
+        .neon-title {
+            text-shadow: 0 0 10px rgba(192, 132, 252, 0.5), 
+                         0 0 20px rgba(236, 72, 153, 0.3),
+                         0 0 40px rgba(236, 72, 153, 0.2);
+        }
+
+        /* Timeline Styles */
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 24px;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(to bottom, #7e22ce, #ec4899, #3b82f6);
+            border-radius: 4px;
+            opacity: 0.5;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-container::before {
+                right: 50%;
+                transform: translateX(50%);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05010e; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7e22ce; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ec4899; 
+        }
+
+        /* Initial state for scroll animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        canvas#particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased relative min-h-screen selection:bg-brand-pink selection:text-white">
+
+    <!-- Background Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Animated Background Blobs -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-brand-purple rounded-full mix-blend-screen filter blur-[128px] opacity-40 animate-blob"></div>
+        <div class="absolute top-[20%] left-[-10%] w-96 h-96 bg-brand-pink rounded-full mix-blend-screen filter blur-[128px] opacity-30 animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-[-20%] right-[20%] w-[30rem] h-[30rem] bg-brand-blue rounded-full mix-blend-screen filter blur-[128px] opacity-30 animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+
+    <div class="container mx-auto px-4 py-20 max-w-6xl">
+        
+        <!-- Header Section -->
+        <div class="text-center mb-24 reveal">
+            <div class="inline-flex items-center justify-center space-x-2 space-x-reverse mb-6 glass-card px-6 py-2 rounded-full border border-white/10">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                </span>
+                <span class="text-green-400 font-bold tracking-wider text-sm">بلان التشغيل كل يوم ✔️</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-neon via-brand-pink to-brand-blue mb-6 neon-title animate-float leading-tight py-2">
+                خطة الاسباشيلست
+            </h1>
+            
+            <p class="text-2xl md:text-3xl font-bold text-gray-300 mt-4 flex items-center justify-center gap-3">
+                <i class="fa-regular fa-clock text-brand-pink animate-pulse-glow"></i>
+                <span>( ٧ ساعات )</span>
+            </p>
+        </div>
+
+        <!-- Timeline Section -->
+        <div class="relative timeline-container py-10 w-full mb-20">
+
+            <!-- Item 1: 10 - 11 -->
+            <div class="mb-12 flex justify-between items-center w-full md:flex-row flex-row-reverse reveal">
+                <div class="order-1 hidden md:block md:w-5/12"></div>
+                
+                <!-- Icon -->
+                <div class="z-20 flex items-center order-1 bg-gradient-to-br from-brand-purple to-brand-pink shadow-lg shadow-purple-500/50 w-12 h-12 md:w-16 md:h-16 rounded-full absolute right-6 md:right-1/2 transform translate-x-1/2 justify-center border-4 border-brand-dark">
+                    <i class="fa-solid fa-paper-plane text-white text-xl md:text-2xl"></i>
+                </div>
+                
+                <!-- Card -->
+                <div class="order-1 glass-card rounded-2xl w-[85%] md:w-5/12 p-6 md:p-8 ml-0 md:ml-auto group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-l from-brand-purple/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="px-4 py-1.5 rounded-lg bg-white/10 text-brand-neon font-bold text-sm md:text-base border border-white/5 backdrop-blur-md">١٠ - ١١</span>
+                        <h3 class="font-bold text-xl md:text-2xl text-white">كل المنصات</h3>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed text-base md:text-lg">نشر على كل المنصات <span class="text-brand-pink font-semibold">(في حالة وجود محتوى)</span>.</p>
+                </div>
+            </div>
+
+            <!-- Item 2: 11 - 12 -->
+            <div class="mb-12 flex justify-between items-center w-full reveal">
+                <!-- Card (Left side on desktop) -->
+                <div class="order-1 glass-card rounded-2xl w-[85%] md:w-5/12 p-6 md:p-8 mr-auto group relative overflow-hidden">
+                     <div class="absolute inset-0 bg-gradient-to-r from-[#1DA1F2]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="px-4 py-1.5 rounded-lg bg-white/10 text-[#1DA1F2] font-bold text-sm md:text-base border border-white/5">١١ - ١٢</span>
+                        <h3 class="font-bold text-xl md:text-2xl text-white">منصة تويتر (X)</h3>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed text-base md:text-lg">التعليق والتفاعل على بوستات تويتر.</p>
+                </div>
+                
+                <!-- Icon -->
+                <div class="z-20 flex items-center order-1 bg-gradient-to-br from-gray-800 to-black shadow-lg shadow-[#1DA1F2]/30 w-12 h-12 md:w-16 md:h-16 rounded-full absolute right-6 md:right-1/2 transform translate-x-1/2 justify-center border-4 border-brand-dark">
+                    <i class="fa-brands fa-x-twitter text-white text-xl md:text-2xl"></i>
+                </div>
+                
+                <div class="order-1 hidden md:block md:w-5/12"></div>
+            </div>
+
+            <!-- Item 3: 12 - 1 -->
+            <div class="mb-12 flex justify-between items-center w-full md:flex-row flex-row-reverse reveal">
+                <div class="order-1 hidden md:block md:w-5/12"></div>
+                
+                <!-- Icon -->
+                <div class="z-20 flex items-center order-1 bg-gradient-to-br from-[#00f2fe] to-[#4facfe] shadow-lg shadow-[#00f2fe]/40 w-12 h-12 md:w-16 md:h-16 rounded-full absolute right-6 md:right-1/2 transform translate-x-1/2 justify-center border-4 border-brand-dark">
+                    <i class="fa-brands fa-tiktok text-white text-xl md:text-2xl drop-shadow-[2px_2px_0px_#ff0050]"></i>
+                </div>
+                
+                <!-- Card -->
+                <div class="order-1 glass-card rounded-2xl w-[85%] md:w-5/12 p-6 md:p-8 ml-0 md:ml-auto group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-l from-[#00f2fe]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="px-4 py-1.5 rounded-lg bg-white/10 text-[#00f2fe] font-bold text-sm md:text-base border border-white/5">١٢ - ١</span>
+                        <h3 class="font-bold text-xl md:text-2xl text-white">تيك توك</h3>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed text-base md:text-lg">التعليق والتفاعل على منصة تيك توك.</p>
+                </div>
+            </div>
+
+            <!-- Item 4: 2 - 2:30 -->
+            <div class="mb-12 flex justify-between items-center w-full reveal">
+                <!-- Card (Left side on desktop) -->
+                <div class="order-1 glass-card rounded-2xl w-[85%] md:w-5/12 p-6 md:p-8 mr-auto group relative overflow-hidden">
+                     <div class="absolute inset-0 bg-gradient-to-r from-[#E1306C]/20 to-[#0088cc]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="px-4 py-1.5 rounded-lg bg-white/10 text-transparent bg-clip-text bg-gradient-to-r from-[#f58529] to-[#dd2a7b] font-bold text-sm md:text-base border border-white/5">٢ - ٢:٣٠</span>
+                        <h3 class="font-bold text-xl md:text-2xl text-white">انستقرام وتيليجرام</h3>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed text-base md:text-lg">التعليق على انستقرام وجروبات تيليجرام.</p>
+                </div>
+                
+                <!-- Icon -->
+                <div class="z-20 flex items-center order-1 bg-gradient-to-br from-[#f09433] via-[#e6683c] to-[#bc1888] shadow-lg shadow-[#E1306C]/40 w-12 h-12 md:w-16 md:h-16 rounded-full absolute right-6 md:right-1/2 transform translate-x-1/2 justify-center border-4 border-brand-dark">
+                    <i class="fa-brands fa-instagram text-white text-xl md:text-2xl"></i>
+                </div>
+                
+                <div class="order-1 hidden md:block md:w-5/12"></div>
+            </div>
+
+            <!-- Item 5: 3 - 4 -->
+            <div class="mb-12 flex justify-between items-center w-full md:flex-row flex-row-reverse reveal">
+                <div class="order-1 hidden md:block md:w-5/12"></div>
+                
+                <!-- Icon -->
+                <div class="z-20 flex items-center order-1 bg-gradient-to-br from-[#1877F2] to-[#0d5ec4] shadow-lg shadow-[#1877F2]/40 w-12 h-12 md:w-16 md:h-16 rounded-full absolute right-6 md:right-1/2 transform translate-x-1/2 justify-center border-4 border-brand-dark">
+                    <i class="fa-brands fa-facebook-f text-white text-xl md:text-2xl"></i>
+                </div>
+                
+                <!-- Card -->
+                <div class="order-1 glass-card rounded-2xl w-[85%] md:w-5/12 p-6 md:p-8 ml-0 md:ml-auto group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-l from-[#1877F2]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="px-4 py-1.5 rounded-lg bg-white/10 text-[#1877F2] font-bold text-sm md:text-base border border-white/5">٣ - ٤</span>
+                        <h3 class="font-bold text-xl md:text-2xl text-white">فيسبوك</h3>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed text-base md:text-lg">التعليق على فيسبوك ونشر في الجروبات.</p>
+                </div>
+            </div>
+
+            <!-- Item 6: 4 - 6 -->
+            <div class="mb-12 flex justify-between items-center w-full reveal">
+                <!-- Card (Left side on desktop) -->
+                <div class="order-1 glass-card rounded-2xl w-[85%] md:w-5/12 p-6 md:p-8 mr-auto group relative overflow-hidden">
+                     <div class="absolute inset-0 bg-gradient-to-r from-red-500/20 to-orange-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="px-4 py-1.5 rounded-lg bg-white/10 text-orange-400 font-bold text-sm md:text-base border border-white/5">٤ - ٦</span>
+                        <h3 class="font-bold text-xl md:text-2xl text-white">الترندات</h3>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed text-base md:text-lg">استكشاف الترندات بشكل عام.</p>
+                </div>
+                
+                <!-- Icon -->
+                <div class="z-20 flex items-center order-1 bg-gradient-to-br from-orange-400 to-red-500 shadow-lg shadow-orange-500/40 w-12 h-12 md:w-16 md:h-16 rounded-full absolute right-6 md:right-1/2 transform translate-x-1/2 justify-center border-4 border-brand-dark">
+                    <i class="fa-solid fa-fire-flame-curved text-white text-xl md:text-2xl"></i>
+                </div>
+                
+                <div class="order-1 hidden md:block md:w-5/12"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Scroll Reveal Animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px 0px 0px"
+            });
+
+            reveals.forEach((reveal) => {
+                observer.observe(reveal);
+            });
+            
+            // --- Particle Canvas Setup ---
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            let width, height;
+            let particles = [];
+            
+            const initCanvas = () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            };
+            
+            window.addEventListener('resize', initCanvas);
+            initCanvas();
+            
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedX = Math.random() * 0.5 - 0.25;
+                    this.speedY = Math.random() * 0.5 - 0.25;
+                    // Random purple/pink/blue colors
+                    const colors = ['#7e22ce', '#ec4899', '#3b82f6', '#ffffff'];
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.opacity = Math.random() * 0.5 + 0.1;
+                }
+                
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    
+                    if (this.x > width) this.x = 0;
+                    else if (this.x < 0) this.x = width;
+                    
+                    if (this.y > height) this.y = 0;
+                    else if (this.y < 0) this.y = height;
+                }
+                
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.opacity;
+                    ctx.fill();
+                    
+                    // Glow effect
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = this.color;
+                }
+            }
+            
+            // Create particles
+            const particleCount = Math.min(window.innerWidth / 15, 100); // Responsive amount
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+            
+            const animateParticles = () => {
+                ctx.clearRect(0, 0, width, height);
+                
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+                
+                requestAnimationFrame(animateParticles);
+            };
+            
+            animateParticles();
+        });
+    </script>
+</body>
+</html>
+
+
+
+```
